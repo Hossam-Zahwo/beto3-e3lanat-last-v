@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        .rtl { direction: rtl; text-align: right; }
+        .ltr { direction: ltr; text-align: left; }
+    </style>
+</head>
+<body>
+    <h1>Language System Test</h1>
+    
+    <div class="test-section">
+        <h2>Language Toggle</h2>
+        <button onclick="toggleLanguage()">Toggle Language</button>
+        <p>Current Language: <span id="currentLang">English</span></p>
+        <p>Direction: <span id="currentDir">LTR</span></p>
+    </div>
+
+    <div class="test-section" id="content">
+        <h2>Sample Content</h2>
+        <p id="heroTitle">Professional E-commerce Account Management</p>
+        <p id="heroSubtitle">We help you manage your Amazon, Noon & Jumia accounts professionally to increase sales and profits</p>
+        <p id="heroCta">Get Started Now</p>
+        <p id="trustedPartners">Trusted partners with leading marketplaces</p>
+    </div>
+
+    <script>
+        // Simulate LanguageContext
+        const translations = {
+            en: {
+                'hero.title': 'Professional E-commerce Account Management',
+                'hero.subtitle': 'We help you manage your Amazon, Noon & Jumia accounts professionally to increase sales and profits',
+                'hero.cta': 'Get Started Now',
+                'hero.trustedPartners': 'Trusted partners with leading marketplaces'
+            },
+            ar: {
+                'hero.title': 'إدارة احترافية لحسابات التجارة الإلكترونية',
+                'hero.subtitle': 'نساعدك في إدارة حسابات أمازون ونون وجوميا بشكل احترافي لزيادة المبيعات والأرباح',
+                'hero.cta': 'ابدأ الآن',
+                'hero.trustedPartners': 'شركاء موثوقون مع منصات البيع الرائدة'
+            }
+        };
+
+        let currentLanguage = 'en';
+
+        function t(key) {
+            return translations[currentLanguage][key] || key;
+        }
+
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'en' ? 'ar' : 'en';
+            updateContent();
+            updateDirection();
+        }
+
+        function updateContent() {
+            document.getElementById('currentLang').textContent = currentLanguage === 'en' ? 'English' : 'العربية';
+            document.getElementById('heroTitle').textContent = t('hero.title');
+            document.getElementById('heroSubtitle').textContent = t('hero.subtitle');
+            document.getElementById('heroCta').textContent = t('hero.cta');
+            document.getElementById('trustedPartners').textContent = t('hero.trustedPartners');
+        }
+
+        function updateDirection() {
+            const content = document.getElementById('content');
+            const body = document.body;
+            
+            if (currentLanguage === 'ar') {
+                body.className = 'rtl';
+                content.className = 'test-section rtl';
+                document.getElementById('currentDir').textContent = 'RTL';
+            } else {
+                body.className = 'ltr';
+                content.className = 'test-section ltr';
+                document.getElementById('currentDir').textContent = 'LTR';
+            }
+        }
+
+        // Initialize
+        updateContent();
+        updateDirection();
+    </script>
+</body>
+</html>

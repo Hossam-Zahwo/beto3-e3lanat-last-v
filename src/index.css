@@ -1,0 +1,553 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@font-face {
+  font-family: 'Alexandria';
+  src: local('Alexandria'),
+       url('/fonts/Alexandria.woff2') format('woff2'),
+       url('/fonts/Alexandria.woff') format('woff');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Performance-optimized CSS with React 19 features */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 45 100% 51%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 5% 11%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 45 100% 51%;
+    --radius: 0.5rem;
+    --brand-primary: 45 100% 51%;
+    --brand-secondary: 45 100% 41%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+    
+    /* Performance variables */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 45 100% 51%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 45 100% 51%;
+    --brand-primary: 45 100% 51%;
+    --brand-secondary: 45 100% 41%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+/* Global typography scale and spacing variables */
+:root {
+  --root-font-size: 16px; /* base */
+  --font-size-base: 1rem; /* 16px */
+  --font-size-lg: 1.125rem; /* 18px */
+  --font-size-sm: 0.9375rem; /* 15px */
+  --section-vertical-padding: 4rem; /* desktop vertical spacing for major sections */
+  --section-vertical-padding-mobile: 2.5rem; /* mobile spacing */
+  --container-horizontal-padding: 1rem;
+  /* Typographic scale (consistent across components) */
+  --h1: 3.25rem; /* ~52px */
+  --h2: 2.25rem; /* ~36px */
+  --h3: 1.5rem;  /* ~24px */
+  --lead: 1.125rem; /* ~18px */
+  --muted-text: 0.9375rem; /* ~15px */
+}
+
+/* Apply base sizes */
+html {
+  font-size: var(--root-font-size);
+}
+
+body {
+  font-size: var(--font-size-base);
+}
+
+/* Paragraphs and list text consistency */
+p, li, dd, dt {
+  font-size: var(--font-size-base);
+  color: inherit;
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Headings and typographic rhythm - consistent scale */
+h1, .h1 {
+  font-size: var(--h1);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+h2, .h2 {
+  font-size: var(--h2);
+  line-height: 1.15;
+  margin-top: 0;
+  margin-bottom: 0.65rem;
+}
+
+h3, .h3 {
+  font-size: var(--h3);
+  line-height: 1.25;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.lead {
+  font-size: var(--lead);
+  color: rgba(0,0,0,0.8);
+  margin-bottom: 1rem;
+}
+
+/* Form controls and buttons consistent sizing */
+input, textarea, select, button {
+  font-size: var(--font-size-base);
+  line-height: 1.4;
+}
+
+/* Consistent container padding (keeps Tailwind container widths but adds horizontal padding) */
+.container {
+  padding-left: var(--container-horizontal-padding);
+  padding-right: var(--container-horizontal-padding);
+}
+
+/* Apply uniform vertical spacing to main page sections */
+#hero,
+#services,
+#process,
+#why-us,
+#contact {
+  padding-top: var(--section-vertical-padding);
+  padding-bottom: var(--section-vertical-padding);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  #hero,
+  #services,
+  #process,
+  #why-us,
+  #contact {
+    padding-top: var(--section-vertical-padding-mobile);
+    padding-bottom: var(--section-vertical-padding-mobile);
+  }
+
+  /* Slightly larger base font on mobile for readability */
+  body {
+    font-size: var(--font-size-lg);
+  }
+
+  /* Scale headings down on smaller screens for balance */
+  :root {
+    --h1: 2.25rem; /* ~36px */
+    --h2: 1.75rem; /* ~28px */
+    --h3: 1.25rem; /* ~20px */
+    --lead: 1rem;
+  }
+}
+
+/* Performance-optimized animations using CSS custom properties */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes headerShow {
+  from {
+    opacity: 0;
+    transform: translateY(-100%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(0.95);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Performance-optimized utility classes */
+.animate-gradient-move {
+  background-size: 200% 200%;
+  animation: gradientMove 10s ease infinite;
+  will-change: background-position;
+}
+
+.animated-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -10;
+  background: linear-gradient(-45deg, #facc15, #fb923c, #f59e0b, #fbbf24);
+  background-size: 400% 400%;
+  animation: gradientFlow 15s ease infinite;
+  opacity: 0.3;
+  will-change: background-position;
+}
+
+/* Performance-optimized base styles */
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Enhanced RTL/LTR Support */
+  html[dir="rtl"] {
+    direction: rtl;
+    text-align: right;
+  }
+
+  html[dir="ltr"] {
+    direction: ltr;
+    text-align: left;
+  }
+
+  /* Font family management for both languages */
+  /* Prefer Google-hosted Cairo for Arabic text; fall back to local Alexandria if available */
+  html[dir="rtl"] * {
+    font-family: 'Cairo', 'Alexandria', 'Noto Sans Arabic', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  /* Also apply Alexandria when elements are explicitly marked as Arabic */
+  [lang="ar"] *,
+  :lang(ar) * {
+  font-family: 'Cairo', 'Alexandria', 'Noto Sans Arabic', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  /* Arabic-only typography: slightly larger line-height (spacing between lines)
+     This increases readability for Arabic script without affecting LTR text. */
+  html[dir="rtl"],
+  [lang="ar"],
+  :lang(ar) {
+    line-height: 1.9;
+    /* Ensure normal headings don't get excessively large, they can override if needed */
+  }
+
+  html[dir="ltr"] * {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  /* RTL-specific adjustments */
+  html[dir="rtl"] .rtl-flip {
+    transform: scaleX(-1);
+  }
+
+  html[dir="rtl"] .rtl-mirror {
+    transform: scaleX(-1);
+  }
+
+  /* LTR-specific adjustments */
+  html[dir="ltr"] .ltr-normal {
+    transform: none;
+  }
+
+  /* Performance optimizations for images */
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Performance optimizations for links */
+  a {
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--transition-fast);
+  }
+
+  /* Performance optimizations for buttons */
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font: inherit;
+    transition: all var(--transition-fast);
+  }
+
+  /* Performance optimizations for inputs */
+  input, textarea, select {
+    font: inherit;
+    transition: all var(--transition-fast);
+  }
+
+  /* Form elements RTL support */
+  html[dir="rtl"] input,
+  html[dir="rtl"] textarea,
+  html[dir="rtl"] select {
+    text-align: right;
+  }
+
+  html[dir="ltr"] input,
+  html[dir="ltr"] textarea,
+  html[dir="ltr"] select {
+    text-align: left;
+  }
+}
+
+/* Performance-optimized utility classes */
+@layer utilities {
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-primary to-brand-secondary bg-clip-text text-transparent;
+  }
+
+  .gradient-bg {
+    @apply bg-gradient-to-br from-brand-primary/10 via-white to-brand-primary/5;
+  }
+
+  .glass-effect {
+    @apply backdrop-blur-sm bg-white/80 border border-white/20;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 20px rgba(255, 206, 3, 0.3);
+    will-change: box-shadow;
+  }
+
+  /* Language-specific utilities */
+  .lang-ar {
+  font-family: 'Alexandria', 'Noto Sans Arabic', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .lang-en {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  /* RTL/LTR specific spacing utilities */
+  .rtl-space-x > * + * {
+    margin-right: 0.5rem;
+    margin-left: 0;
+  }
+
+  .ltr-space-x > * + * {
+    margin-left: 0.5rem;
+    margin-right: 0;
+  }
+
+  .rtl-space-x-reverse > * + * {
+    margin-right: 0;
+    margin-left: 0.5rem;
+  }
+
+  .ltr-space-x-reverse > * + * {
+    margin-left: 0;
+    margin-right: 0.5rem;
+  }
+
+  /* Performance-optimized animations */
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all var(--transition-slow) cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity, transform;
+  }
+
+  .animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  .slide-in-left {
+    animation: slideInLeft 0.6s ease-out forwards;
+  }
+
+  .slide-in-right {
+    animation: slideInRight 0.6s ease-out forwards;
+  }
+
+  .pulse-animation {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* Header animations */
+  .animate-header-show {
+    animation: headerShow 0.5s ease-out forwards;
+  }
+
+  .animate-spin-slow {
+    animation: spin 2s linear infinite;
+  }
+
+  /* Performance optimizations */
+  .will-change-transform {
+    will-change: transform;
+  }
+
+  .will-change-opacity {
+    will-change: opacity;
+  }
+
+  .will-change-scroll {
+    will-change: scroll-position;
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* High contrast mode support */
+  @media (prefers-contrast: high) {
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.95);
+      border: 2px solid #000;
+    }
+  }
+
+  /* Print styles */
+  @media print {
+    .animated-bg,
+    .cursor-trail,
+    .floating-circles {
+      display: none !important;
+    }
+  }
+
+  /* Language-specific responsive adjustments */
+  @media (max-width: 768px) {
+    html[dir="rtl"] .mobile-rtl-adjust {
+      text-align: right;
+      padding-right: 1rem;
+      padding-left: 0;
+    }
+
+    html[dir="ltr"] .mobile-ltr-adjust {
+      text-align: left;
+      padding-left: 1rem;
+      padding-right: 0;
+    }
+  }
+}

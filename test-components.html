@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Components</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #ffce03, #e6b903);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-4xl font-bold text-center mb-12 gradient-text">Test Components</h1>
+        
+        <!-- Service Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            <!-- Accounting Service -->
+            <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
+                <div class="text-4xl mb-3 text-blue-600">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">خدمات المحاسبة</h3>
+                <p class="text-gray-600">خدمات محاسبية احترافية مع ضمان الدقة والامتثال</p>
+            </div>
+            
+            <!-- Tax Service -->
+            <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
+                <div class="text-4xl mb-3 text-green-600">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">الاستشارات الضريبية</h3>
+                <p class="text-gray-600">استشارات متخصصة في الضرائب لمساعدتك في التوفير</p>
+            </div>
+            
+            <!-- Government Service -->
+            <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
+                <div class="text-4xl mb-3 text-purple-600">
+                    <i class="fas fa-building"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">الإجراءات الحكومية</h3>
+                <p class="text-gray-600">نساعدك في إتمام جميع الإجراءات الحكومية</p>
+            </div>
+        </div>
+
+        <!-- Process Steps -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-16">
+            <div class="text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r from-yellow-400 to-yellow-500 flex items-center justify-center text-white">
+                    <i class="fas fa-search text-2xl"></i>
+                </div>
+                <h4 class="font-semibold mb-2">التحليل</h4>
+                <p class="text-sm text-gray-600">نحلل احتياجاتك بدقة</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r from-yellow-400 to-yellow-500 flex items-center justify-center text-white">
+                    <i class="fas fa-lightbulb text-2xl"></i>
+                </div>
+                <h4 class="font-semibold mb-2">التخطيط</h4>
+                <p class="text-sm text-gray-600">نضع خطة عمل شاملة</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r from-yellow-400 to-yellow-500 flex items-center justify-center text-white">
+                    <i class="fas fa-calculator text-2xl"></i>
+                </div>
+                <h4 class="font-semibold mb-2">التنفيذ</h4>
+                <p class="text-sm text-gray-600">ننفذ الخطة باحترافية</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r from-yellow-400 to-yellow-500 flex items-center justify-center text-white">
+                    <i class="fas fa-chart-line text-2xl"></i>
+                </div>
+                <h4 class="font-semibold mb-2">المتابعة</h4>
+                <p class="text-sm text-gray-600">نتابع النتائج باستمرار</p>
+            </div>
+        </div>
+
+        <!-- Service Icons -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-6 mb-16">
+            <div class="text-center">
+                <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-r from-blue-500 to-blue-600 flex items-center justify-center text-white">
+                    <i class="fas fa-calculator text-3xl"></i>
+                </div>
+                <h4 class="font-semibold">المحاسبة</h4>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-r from-green-500 to-green-600 flex items-center justify-center text-white">
+                    <i class="fas fa-search text-3xl"></i>
+                </div>
+                <h4 class="font-semibold">المراجعة</h4>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-r from-purple-500 to-purple-600 flex items-center justify-center text-white">
+                    <i class="fas fa-money-bill-wave text-3xl"></i>
+                </div>
+                <h4 class="font-semibold">الضرائب</h4>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 flex items-center justify-center text-white">
+                    <i class="fas fa-building text-3xl"></i>
+                </div>
+                <h4 class="font-semibold">الحكومية</h4>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 flex items-center justify-center text-white">
+                    <i class="fas fa-amazon text-3xl"></i>
+                </div>
+                <h4 class="font-semibold">أمازون</h4>
+            </div>
+        </div>
+
+        <!-- Form Icons -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                <div class="flex items-center mb-6">
+                    <div class="text-2xl text-blue-600 ml-3">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-blue-800">فورم المحاسبة</h3>
+                </div>
+                <p class="text-blue-700">نموذج التواصل لخدمات المحاسبة والمراجعة</p>
+            </div>
+            
+            <div class="bg-green-50 border border-green-200 rounded-lg p-6">
+                <div class="flex items-center mb-6">
+                    <div class="text-2xl text-green-600 ml-3">
+                        <i class="fas fa-amazon"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-green-800">فورم أمازون</h3>
+                </div>
+                <p class="text-green-700">نموذج التواصل لخدمات إدارة متاجر أمازون</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
