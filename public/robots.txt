@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bto3e3lanat.com/sitemap.xml
