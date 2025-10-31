@@ -100,7 +100,7 @@ const Header = () => {
         {/* موبايل: يبقوا في أول الناف - ديسكتوب: يبقوا في النص */}
         <div className="flex items-center gap-3 lg:absolute lg:left-1/2 lg:transform lg:-translate-x-1/2">
           <img
-            src="/logo.png"
+            src="/favicon.ico"
             alt={t('header.logoAlt') ?? 'Company logo'}
             width={160}
             height={160}

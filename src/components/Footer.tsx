@@ -33,7 +33,7 @@ const Footer = () => {
             <div className="flex flex-col items-center md:items-start">
               <div className="flex items-center gap-2 mb-3">
                 <img
-                  src="/logo.png"
+                  src="/favicon.ico"
                   alt="Bto3 E3lanat Logo"
                   width={55}
                   height={55}
