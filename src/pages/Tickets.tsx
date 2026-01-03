@@ -28,6 +28,7 @@ type Ticket = {
   id: string
   title: string
   description: string
+  link?: string | null
   status: string
   creatorUid: string
   issueType?: string
@@ -38,7 +39,7 @@ type Ticket = {
 }
 
 type UserInfo = { email?: string; displayName?: string }
-type PlatformSelection = { issueType: IssueValue; description: string }
+type PlatformSelection = { issueType: IssueValue; description: string; link: string }
 
 type ClientStat = {
   uid: string
@@ -72,7 +73,7 @@ const Tickets = () => {
   const [showAllAgents, setShowAllAgents] = useState(false)
   const [platformSelections, setPlatformSelections] = useState<Record<PlatformId, PlatformSelection>>(() =>
     PLATFORM_CONFIG.reduce((acc, platform) => {
-      acc[platform.id] = { issueType: FALLBACK_ISSUE, description: '' }
+      acc[platform.id] = { issueType: FALLBACK_ISSUE, description: '', link: '' }
       return acc
     }, {} as Record<PlatformId, PlatformSelection>)
   )
@@ -206,6 +207,7 @@ const Tickets = () => {
       await addDoc(collection(db, 'tickets'), {
         title: `${platformLabel} - ${issueLabel}`,
         description: selection.description || null,
+        link: selection.link.trim() || null,
         issueType: selection.issueType,
         issueLabel,
         platform: platformLabel,
@@ -217,7 +219,7 @@ const Tickets = () => {
 
       setPlatformSelections(prev => ({
         ...prev,
-        [platformId]: { issueType: FALLBACK_ISSUE, description: '' },
+        [platformId]: { issueType: FALLBACK_ISSUE, description: '', link: '' },
       }))
       setTicketSuccess(`${platformLabel} ticket created successfully.`)
       await load()
@@ -406,6 +408,17 @@ const Tickets = () => {
                         placeholder={t('tickets.form.placeholder')}
                         rows={4}
                         className="mt-2 w-full resize-none rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm shadow-sm focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-200"
+                      />
+                    </label>
+
+                    <label className="text-sm font-medium text-slate-800">
+                      {t('tickets.form.linkLabel')}
+                      <input
+                        type="url"
+                        value={selection?.link ?? ''}
+                        onChange={event => handleSelectionChange(platform.id, 'link', event.target.value)}
+                        placeholder={t('tickets.form.linkPlaceholder')}
+                        className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm shadow-sm focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-200"
                       />
                     </label>
 

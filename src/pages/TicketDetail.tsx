@@ -29,6 +29,7 @@ type TicketDoc = {
   issueType?: string | null
   issueLabel?: string | null
   platform?: string | null
+  link?: string | null
   attachments?: Array<Attachment>
 }
 
@@ -41,11 +42,18 @@ type Attachment = {
   uploaderUid?: string
 }
 
+type UserInfo = {
+  displayName?: string | null
+  email?: string | null
+}
+
 const TicketDetail = () => {
   const { id } = useParams()
   const { user } = useAuth()
   const { t } = useLanguage()
   const [ticket, setTicket] = useState<TicketDoc | null>(null)
+  const [creatorInfo, setCreatorInfo] = useState<UserInfo | null>(null)
+  const [assigneeInfo, setAssigneeInfo] = useState<UserInfo | null>(null)
   const [loading, setLoading] = useState(true)
   const [uploading, setUploading] = useState(false)
   const [uploadError, setUploadError] = useState<string | null>(null)
@@ -70,6 +78,30 @@ const TicketDetail = () => {
   useEffect(() => {
     loadTicket()
   }, [loadTicket])
+
+  useEffect(() => {
+    const loadUserInfo = async (uid: string | null | undefined, setter: (info: UserInfo | null) => void) => {
+      if (!uid) {
+        setter(null)
+        return
+      }
+      try {
+        const snap = await getDocs(query(collection(db, 'users'), where('__name__', '==', uid)))
+        if (!snap.empty) {
+          const data = snap.docs[0].data() as UserInfo
+          setter({ displayName: data.displayName ?? null, email: data.email ?? null })
+          return
+        }
+      } catch (err) {
+        console.error('Failed to load user info', err)
+      }
+      setter(null)
+    }
+
+    if (!ticket) return
+    loadUserInfo(ticket.creatorUid, setCreatorInfo)
+    loadUserInfo(ticket.assigneeUid, setAssigneeInfo)
+  }, [ticket])
 
   useEffect(() => {
     setSelectedAssignee(ticket?.assigneeUid ?? '')
@@ -112,6 +144,12 @@ const TicketDetail = () => {
     if (!ticket?.status) return '—'
     return ticket.status.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
   }, [ticket?.status])
+
+  const normalizedLink = useMemo(() => {
+    if (!ticket?.link) return ''
+    if (/^https?:\/\//i.test(ticket.link)) return ticket.link
+    return `https://${ticket.link}`
+  }, [ticket?.link])
 
   const updateTicket = useCallback(
     async (patch: Record<string, unknown>) => {
@@ -212,6 +250,10 @@ const TicketDetail = () => {
 
   const isPrivileged = user && (user.role === 'agent' || user.role === 'admin')
   const attachments = ticket.attachments ?? []
+  const creatorLabel = creatorInfo?.displayName || creatorInfo?.email || ticket.creatorUid || 'Unknown'
+  const assigneeLabel = ticket.assigneeUid
+    ? assigneeInfo?.displayName || assigneeInfo?.email || ticket.assigneeUid
+    : 'Unassigned'
 
   return (
     <div className="min-h-screen bg-slate-50 py-10 px-4 sm:px-6 lg:px-8">
@@ -240,12 +282,27 @@ const TicketDetail = () => {
             </div>
             <div>
               <dt className="font-semibold text-slate-800">Creator</dt>
-              <dd className="mt-1">{ticket.creatorUid || 'Unknown'}</dd>
+              <dd className="mt-1">{creatorLabel}</dd>
             </div>
             <div>
               <dt className="font-semibold text-slate-800">Assignee</dt>
-              <dd className="mt-1">{ticket.assigneeUid || 'Unassigned'}</dd>
+              <dd className="mt-1">{assigneeLabel}</dd>
             </div>
+            {isPrivileged && ticket.link && (
+              <div>
+                <dt className="font-semibold text-slate-800">Link</dt>
+                <dd className="mt-1">
+                  <a
+                    href={normalizedLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-amber-700 hover:text-amber-800 underline underline-offset-2"
+                  >
+                    {ticket.link}
+                  </a>
+                </dd>
+              </div>
+            )}
           </dl>
         </header>
 

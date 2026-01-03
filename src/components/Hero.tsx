@@ -5,6 +5,8 @@ import { ArrowDown } from 'lucide-react';
 
 const Hero = () => {
   const { t, dir, isRTL } = useLanguage();
+  const logoClass =
+    'h-10 md:h-12 w-auto max-w-[140px] object-contain transition-transform duration-200 hover:scale-105 cursor-pointer border rounded-full bordder-black/10';
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -67,33 +69,33 @@ const Hero = () => {
         </div>
 
     {/* Logos Section (smaller) */}
-<div className="flex justify-center  items-center gap-20 mb-6 flex-wrap">
+    <div className="flex justify-center rounded-3xl items-center gap-10 md:gap-16 mb-6 flex-wrap">
   <a href="https://www.amazon.eg/" target="_blank" rel="noopener noreferrer">
     <img
       loading="lazy"
-      src="/images/Amazon_logo.svg.webp"
+      src="/amazon.png"
       alt="Amazon Egypt logo"
-      className="h-8 md:h-8 w-auto object-contain transition-transform duration-200 hover:scale-105 cursor-pointer"
+      className={logoClass}
     />
   </a>
   <a href="https://www.noon.com/egypt-ar/" target="_blank" rel="noopener noreferrer">
   <img
   loading="lazy"
-  src="/images/noon-com-logo-png_seeklogo-467331 (1).png"
+  src="/noon.png"
   alt="Noon Egypt logo"
-  className="h-20 md:h-28 w-auto object-contain transition-transform duration-200 hover:scale-105 cursor-pointer"
+  className={logoClass}
 />
 
   </a>
   <a href="https://www.jumia.com.eg/" target="_blank" rel="noopener noreferrer">
     <img
       loading="lazy"
-      src="/images/1200px-JumiaLogo_(14) (1).png"
+      src="/jumia.png"
       alt="Jumia Egypt logo"
-      className="h-6 md:h-8 w-40 object-contain transition-transform duration-200 hover:scale-105 cursor-pointer"
+      className={logoClass}
     />
   </a>
-</div>
+    </div>
 
 
         {/* Scroll Down */}

@@ -7,19 +7,19 @@ const TrustLogos = () => {
   const marketplaces = [
     {
       name: 'Amazon',
-      logo: '/images/Amazon_logo.svg.webp',
+      logo: '/amazon.png',
       alt: 'Amazon Logo',
       url: 'https://www.amazon.com/'
     },
     {
       name: 'Noon',
-      logo: '/images/noon-com-logo-png_seeklogo-467331 (1).png',
+      logo: '/noon.png',
       alt: 'Noon Logo',
       url: 'https://www.noon.com/egypt-ar/'
     },
     {
       name: 'Jumia',
-      logo: '/images/1200px-JumiaLogo_(14) (1).png',
+      logo: '/jumia.png',
       alt: 'Jumia Logo',
       url: 'https://www.jumia.com.eg/'
     }
@@ -43,7 +43,7 @@ const TrustLogos = () => {
             <img
               src={marketplace.logo}
               alt={marketplace.alt}
-              className={`${marketplace.name === 'Noon' ? 'w-44 h-24' : 'w-24 h-12'} object-contain transition-transform duration-300 hover:scale-110`}
+              className="h-10 md:h-12 w-auto max-w-[140px] object-contain transition-transform duration-300 hover:scale-110"
               onError={(e) => {
                 const target = e.target as HTMLImageElement;
                 target.style.display = 'none';

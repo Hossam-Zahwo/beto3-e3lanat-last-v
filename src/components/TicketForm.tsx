@@ -10,6 +10,7 @@ export default function TicketForm() {
   const [platform, setPlatform] = useState<null | typeof PLATFORMS[number]>(null)
   const [issueType, setIssueType] = useState<IssueValue>(ISSUE_TYPES[0].value)
   const [description, setDescription] = useState('')
+  const [link, setLink] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState<string | null>(null)
@@ -41,6 +42,7 @@ export default function TicketForm() {
         issueType,
         issueLabel,
         description: description || null,
+        link: link.trim() || null,
         status: 'open',
         priority: 'medium',
         creatorUid: user.uid,
@@ -50,6 +52,7 @@ export default function TicketForm() {
 
       setSuccess('Ticket created successfully.')
       setDescription('')
+      setLink('')
       setIssueType(ISSUE_TYPES[0].value)
       setPlatform(null)
     } catch (err: any) {
@@ -105,6 +108,16 @@ export default function TicketForm() {
               onChange={e => setDescription(e.target.value)}
               placeholder="Add more details if needed"
               rows={5}
+              className="w-full border p-2"
+            />
+          </label>
+          <label className="block mb-3">
+            <div className="text-sm mb-1">Link (optional)</div>
+            <input
+              type="url"
+              value={link}
+              onChange={e => setLink(e.target.value)}
+              placeholder="https://example.com"
               className="w-full border p-2"
             />
           </label>
